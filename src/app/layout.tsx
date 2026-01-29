@@ -1,21 +1,28 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { VibeKanbanProvider } from "./components/VibeKanbanProvider";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "SaaS Rebrand",
-  description: "Vibe Kanban Demo - SaaS Group Rebrand",
+  title: "SaaS Holdings — Permanent Capital for Enduring Software",
+  description: "We acquire bootstrapped SaaS companies. $1M–10M ARR. Founder-led. Our holding period is forever.",
+  openGraph: {
+    title: "SaaS Holdings",
+    description: "Permanent capital for enduring software. We acquire and operate bootstrapped SaaS companies indefinitely.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -24,10 +31,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+      <body className="antialiased">
         <VibeKanbanProvider />
         {children}
       </body>
